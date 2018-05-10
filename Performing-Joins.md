@@ -1,3 +1,5 @@
+As said on the main page: SansOrm will never perform a JOIN for you. You can do this much more efficient on your own.
+
 Going back to the SQL on the main page, and adding some here:
 ```SQL
 CREATE TABLE customer (
