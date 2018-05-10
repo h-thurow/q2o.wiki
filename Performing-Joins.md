@@ -51,7 +51,7 @@ Notice this class has no ```@Table``` annotation because it does not map to a sp
 we can populate it like so:
 ```Java
 public OrderSummary getOrderSummary(final int orderId) {
-   return SqlClosure.execute(connection -> {
+   return SqlClosure.sqlExecute(connection -> {
       PreparedStatement pstmt = connection.prepareStatement(
          "SELECT order_id, first_name + ' ' + last_name AS full_name, SUM(oi.item_count) AS total_items " +
          "FROM order o, customer c, order_items oi " +
