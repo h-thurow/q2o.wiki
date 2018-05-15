@@ -1,4 +1,4 @@
-As said on the main page: SansOrm will never perform a JOIN for you. You can do this much more efficient on your own. There are two ways.
+As said on the main page: q2o will never perform a JOIN for you. You can do this much more efficient on your own. There are two ways.
 
 ### Resolve @OneToOne and @ManyToOne annotated relations
 
@@ -218,7 +218,7 @@ CREATE TABLE order_items (
    CONSTRAINT item_order_fk FOREIGN KEY (order_id) REFERENCES order (order_id)
 );
 ```
-One of the basic tenents of SansOrm is _SQL-first_ development.  If your application has any hope of scaling, it is
+One of the basic tenents of q2o is _SQL-first_ development.  If your application has any hope of scaling, it is
 essential that the database schema be _correct_ and completely ignore whatever you might end up doing on the Java-side
 to map objects onto it.
 
@@ -253,4 +253,4 @@ annotations, and populate the object for you.
 it's _a positive_, not a negative, that you can see the SQL right in the code; and developers maintaining and changing your code will
 appreciate it too.
 
-[More about SqlClosure can be found here.](https://github.com/h-thurow/SansOrm/wiki/SqlClosure)
+[More about SqlClosure can be found here.](https://github.com/h-thurow/q2o/wiki/SqlClosure)
