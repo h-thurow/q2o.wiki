@@ -1,6 +1,202 @@
-As said on the main page: SansOrm will never perform a JOIN for you. You can do this much more efficient on your own.
+As said on the main page: SansOrm will never perform a JOIN for you. You can do this much more efficient on your own. There are two ways.
 
-Going back to the SQL on the main page, and adding some here:
+### Resolve @OneToOne and @ManyToOne annotated relations
+
+Assume these four entities:
+```
+   @Entity @Table(name = "LEFT_TABLE")
+   public static class Left1 {
+      private int id;
+      private String type;
+      private Middle1 middle;
+
+      @Id @GeneratedValue
+      public int getId() {
+         return id;
+      }
+
+      public void setId(int id) {
+         this.id = id;
+      }
+
+      @OneToOne @JoinColumn(name = "id")
+      public Middle1 getMiddle() {
+         return middle;
+      }
+
+      public void setMiddle(Middle1 middle) {
+         this.middle = middle;
+      }
+
+      @Column(name = "type")
+      public String getType() {
+         return type;
+      }
+
+      public void setType(String type) {
+         this.type = type;
+      }
+
+      @Override
+      public String toString() {
+         return "Left1{" +
+            "id=" + id +
+            ", type='" + type + '\'' +
+            ", middle=" + middle +
+            '}';
+      }
+   }
+
+   @Entity @Table(name = "MIDDLE_TABLE")
+   public static class Middle1 {
+      private int id;
+      private String type;
+      private int rightId;
+      private Right1 right;
+
+      @Id
+      public int getId() {
+         return id;
+      }
+
+      public void setId(int id) {
+         this.id = id;
+      }
+
+      @Column(name = "type")
+      public String getType() {
+         return type;
+      }
+
+      public void setType(String type) {
+         this.type = type;
+      }
+
+      @OneToOne @JoinColumn(name = "rightId")
+      public Right1 getRight() {
+         return right;
+      }
+
+      public void setRight(Right1 right) {
+         this.right = right;
+      }
+
+      @Column(name = "rightId")
+      public int getRightId() {
+         return rightId;
+      }
+
+      public void setRightId(int rightId) {
+         this.rightId = rightId;
+      }
+
+      @Override
+      public String toString() {
+         return "Middle1{" +
+            "id=" + id +
+            ", type='" + type + '\'' +
+            ", rightId=" + rightId +
+            ", right=" + right +
+            '}';
+      }
+   }
+
+   @Entity @Table(name = "RIGHT_TABLE")
+   public static class Right1 {
+      private int id;
+      private String type;
+      private int farRightId;
+      private FarRight1 farRight1;
+
+      @Id
+      public int getId() {
+         return id;
+      }
+
+      public void setId(int id) {
+         this.id = id;
+      }
+
+      @Column(name = "type")
+      public String getType() {
+         return type;
+      }
+
+      public void setType(String type) {
+         this.type = type;
+      }
+
+      @Override
+      public String toString() {
+         return "Right1{" +
+            "id=" + id +
+            ", type='" + type + '\'' +
+            ", farRightId=" + farRightId +
+            ", farRight1=" + farRight1 +
+            '}';
+      }
+
+      public int getFarRightId() {
+         return farRightId;
+      }
+
+      public void setFarRightId(int farRightId) {
+         this.farRightId = farRightId;
+      }
+
+      @OneToOne @JoinColumn(name = "farRightId")
+      public FarRight1 getFarRight1() {
+         return farRight1;
+      }
+
+      public void setFarRight1(FarRight1 right) {
+         this.farRight1 = right;
+      }
+   }
+
+   @Entity @Table(name = "FAR_RIGHT_TABLE")
+   public static class FarRight1 {
+      private int id;
+      private String type;
+
+      @Id
+      public int getId() {
+         return id;
+      }
+
+      public void setId(int id) {
+         this.id = id;
+      }
+
+      @Column(name = "type")
+      public String getType() {
+         return type;
+      }
+
+      public void setType(String type) {
+         this.type = type;
+      }
+
+      @Override
+      public String toString() {
+         return "FarRight1{" +
+            "id=" + id +
+            ", type='" + type + '\'' +
+            '}';
+      }
+   }
+```
+Now perform a join over the first three tables being involved:
+```
+         Left1 left = Q2Obj.objectFromSelect(Left1.class, "SELECT * FROM LEFT_TABLE, MIDDLE_TABLE, RIGHT_TABLE where LEFT_TABLE.id = MIDDLE_TABLE.id and MIDDLE_TABLE.RIGHTID = RIGHT_TABLE.ID and LEFT_TABLE.id = ?", 1);
+```
+Here is hat you will get:
+```
+         assertEquals("Left1{id=1, type='type: left', middle=Middle1{id=1, type='type: middle', rightId=1, right=Right1{id=1, type='type: right', farRightId=0, farRight1=null}}}", left.toString());
+```
+
+### Another way to perform a join is to "flatten" the object graph as a new type
+
 ```SQL
 CREATE TABLE customer (
    customer_id INTEGER NOT NULL GENERATED BY DEFAULT AS IDENTITY,
@@ -49,20 +245,15 @@ public class OrderSummary {
 }
 ```
 Notice this class has no ```@Table``` annotation because it does not map to a specific table.  Also, notice that
-```full_name``` does not map to any existing column name in the tables, neither ```total_items```.  Using the ```OrmElf```
-we can populate it like so:
+```full_name``` does not map to any existing column name in the tables, neither ```total_items```.  Using the ```Q2Obj``` class we can populate it like so:
 ```Java
 public OrderSummary getOrderSummary(final int orderId) {
-   return SqlClosure.sqlExecute(connection -> {
-      PreparedStatement pstmt = connection.prepareStatement(
-         "SELECT order_id, first_name + ' ' + last_name AS full_name, SUM(oi.item_count) AS total_items " +
+   return Q2Obj.objectFromSelect(OrderSummary.class, "SELECT order_id, first_name + ' ' + last_name AS full_name, SUM(oi.item_count) AS total_items " +
          "FROM order o, customer c, order_items oi " +
-         "WHERE c.customer_id = o.customer_id AND oi.order_id = o.order_id AND o.order_id = ?");
-      return OrmElf.statementToObject(pstmt, OrderSummary.class, orderId);
-   });
+         "WHERE c.customer_id = o.customer_id AND oi.order_id = o.order_id AND o.order_id = ?", orderId);
 }
 ```
-The ```OrmElf``` will take the column names returned from the query and find the matching class members by their
+The ```Q2Obj``` class will take the column names returned from the query and find the matching class members by their
 annotations, and populate the object for you.
 
 **It is important to note that ```OrderSummary``` as an entity cannot be inserted or updated to the database.**  And we think
