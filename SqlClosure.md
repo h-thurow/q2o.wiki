@@ -1,9 +1,9 @@
-Internally SansOrm makes heavy use of SqlClosure, a more technical class.
+Internally q2o makes heavy use of SqlClosure, a more technical class.
 
 We'll work from simple to complex.  In the first examples, the savings in code will not seem that great, but as we go
-through the examples you'll notice the code using SansOrm vs. pure Java/JDBC gets more and more compact.
+through the examples you'll notice the code using q2o vs. pure Java/JDBC gets more and more compact.
 
-SansOrm provides you with two important classes.  Let's look at the first, which has nothing to do with Java objects or 
+q2o provides you with two important classes.  Let's look at the first, which has nothing to do with Java objects or 
 persistence.  This class just makes your life easier when writing raw SQL (JDBC).  It is called ```SqlClosure```.
 
 Typical Java pure JDBC with [mostly] correct resource cleanup:
@@ -37,7 +37,7 @@ public int getUserCount(String usernameWildcard) throws SQLException {
 }
 ```
 
-Now the same code using SansOrm's ```SqlClosure``` (with _completely_ correct resource cleanup):
+Now the same code using q2o's ```SqlClosure``` (with _completely_ correct resource cleanup):
 ```Java
 public int getUserCount(final String usernameWildcard) {
    return new SqlClosure<Integer>() {
@@ -114,5 +114,5 @@ public Set<String> getAllUsernames() {
    });
 }
 ```
-Even if you use no other features of SansOrm, the ```SqlClosure``` class alone can really help to cleanup and simplify
+Even if you use no other features of q2o, the ```SqlClosure``` class alone can really help to cleanup and simplify
 your code.
