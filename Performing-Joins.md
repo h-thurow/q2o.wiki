@@ -1,4 +1,4 @@
-As said on the main page: q2o will never perform a JOIN for you. You can do this much more efficient on your own. There are two ways.
+As said on the main page: q2o will never perform a JOIN for you. You can do this much more efficiently on your own. There are two ways.
 
 ### Resolve @OneToOne and @ManyToOne annotated relations
 
