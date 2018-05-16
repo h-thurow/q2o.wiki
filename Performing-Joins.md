@@ -195,7 +195,7 @@ Here is what you will get:
          assertEquals("Left1{id=1, type='type: left', middle=Middle1{id=1, type='type: middle', rightId=1, right=Right1{id=1, type='type: right', farRightId=0, farRight1=null}}}", left.toString());
 ```
 
-### Another way to perform a join is to "flatten" the object graph as a new type
+### Another way to perform a join is to "flatten" the object graph into a new type
 
 ```SQL
 CREATE TABLE customer (
