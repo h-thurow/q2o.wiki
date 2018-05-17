@@ -256,4 +256,3 @@ annotations, and populate the object for you.
 it's _a positive_, not a negative, that you can see the SQL right in the code; and developers maintaining and changing your code will
 appreciate it too.
 
-[More about SqlClosure can be found here.](https://github.com/h-thurow/q2o/wiki/SqlClosure)
