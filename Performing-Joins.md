@@ -194,8 +194,11 @@ Here is what you will get:
 ```
          assertEquals("Left1{id=1, type='type: left', middle=Middle1{id=1, type='type: middle', rightId=1, right=Right1{id=1, type='type: right', farRightId=0, farRight1=null}}}", left.toString());
 ```
+You must not load all of the fields. But when selecting only some of the fields you can not omit the identity fields.
 
 ### Another way to perform a join is to "flatten" the object graph into a new type
+
+or in other words pretend a table per concrete class approach is used.
 
 ```SQL
 CREATE TABLE customer (
