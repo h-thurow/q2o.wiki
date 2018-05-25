@@ -188,7 +188,7 @@ Assume these four entities:
 ```
 Now perform a join over the first three tables being involved:
 ```
-         Left1 left = Q2Obj.objectFromSelect(Left1.class, "SELECT * FROM LEFT_TABLE, MIDDLE_TABLE, RIGHT_TABLE where LEFT_TABLE.id = MIDDLE_TABLE.id and MIDDLE_TABLE.RIGHTID = RIGHT_TABLE.ID and LEFT_TABLE.id = ?", 1);
+         Left1 left = Q2Obj.fromSelect(Left1.class, "SELECT * FROM LEFT_TABLE, MIDDLE_TABLE, RIGHT_TABLE where LEFT_TABLE.id = MIDDLE_TABLE.id and MIDDLE_TABLE.RIGHTID = RIGHT_TABLE.ID and LEFT_TABLE.id = ?", 1);
 ```
 Here is what you will get:
 ```
@@ -244,7 +244,7 @@ Notice this class has no ```@Table``` annotation because it does not map to a sp
 ```full_name``` does not map to any existing column name in the tables, neither ```total_items```.  Using the ```Q2Obj``` class we can populate it like so:
 ```Java
 public OrderSummary getOrderSummary(final int orderId) {
-   return Q2Obj.objectFromSelect(OrderSummary.class, "SELECT order_id, first_name + ' ' + last_name AS full_name, SUM(oi.item_count) AS total_items " +
+   return Q2Obj.fromSelect(OrderSummary.class, "SELECT order_id, first_name + ' ' + last_name AS full_name, SUM(oi.item_count) AS total_items " +
          "FROM order o, customer c, order_items oi " +
          "WHERE c.customer_id = o.customer_id AND oi.order_id = o.order_id AND o.order_id = ?", orderId);
 }
