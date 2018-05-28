@@ -13,3 +13,8 @@
 * Support for joins as flattened type was broken.
 * Support for @Entity name element.
 * SansOrm 3.7 compatibility layer.
+
+### q2o 3.9
+
+* Annotate getters, not only fields.
+* Set access type explicitely with @Access annotation.
