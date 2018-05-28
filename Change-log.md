@@ -4,10 +4,10 @@
 
 * New convenience methods:
 ```
-* delete(List<T> objects)
-* deleteByWhereClause(Class<?> clazz, String whereClause, Object... args)
-* updateIncludeColumns(T target, String... includedColumns)
-* byId(T target) // Setting fields on already existing entities
+    * delete(List<T> objects)
+    * deleteByWhereClause(Class<?> clazz, String whereClause, Object... args)
+    * updateIncludeColumns(T target, String... includedColumns)
+    * byId(T target) // Setting fields on already existing entities
 ```
 * Type conversion Long to Integer when setting entity values (e. g. identity fields) on read operations.
 * Support for joins as flattened type was broken.
