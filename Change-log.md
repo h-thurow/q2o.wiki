@@ -1,6 +1,6 @@
 ### q2o 3.11
 
-* Optionally retrieve OneToOne or ManyToOne relations with per request specifiable depth.
+* Optionally retrieve OneToOne or ManyToOne relations with per query specifiable depth.
 
 * New convenience methods:
 ```
