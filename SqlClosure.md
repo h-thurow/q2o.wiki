@@ -69,15 +69,6 @@ public int getUserCount(final String usernameWildcard) {
 ```
 Note that the lambda automatically closes Statement and ResultSet resources.
 
-As mentioned above, the ```SqlClosure``` class is generic, and the signature looks something like this:
-```Java
-public class T SqlClosure<T> {
-   public abstract T execute(Connection);
-   public T execute();
-   public static <V> V sqlExecute(final SqlFunction<V> functional);
-   public static <V> V sqlExecute(final SqlVarArgsFunction<V> functional, final Object... args);
-}
-```
 ```SqlClosure``` is typically constructed as an anonymous class, and you must provide the implementation of 
 the ```execute(Connection connection)``` method.  Invoking the ```execute()``` method (no parameters) will create a
 Connection and invoke your overridden method, cleaning up resources in a finally, and returning the value
