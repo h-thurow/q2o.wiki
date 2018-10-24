@@ -74,6 +74,7 @@ As mentioned above, the ```SqlClosure``` class is generic, and the signature loo
 public class T SqlClosure<T> {
    public abstract T execute(Connection);
    public T execute();
+   public static <V> V sqlExecute(final SqlFunction<V> functional);
    public static <V> V sqlExecute(final SqlVarArgsFunction<V> functional, final Object... args);
 }
 ```
