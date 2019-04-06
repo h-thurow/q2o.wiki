@@ -1,3 +1,6 @@
+### q2o 3.12
+* Spring transaction support.
+
 ### q2o 3.11
 
 * Optionally retrieve OneToOne or ManyToOne relations with per query specifiable depth.
