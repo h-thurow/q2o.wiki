@@ -1,5 +1,6 @@
 ### q2o 3.12
 * Spring transaction support.
+* New type conversions BigDecimal to Double and Double to Integer when driver delivered type and expected type differ.
 
 ### q2o 3.11
 
