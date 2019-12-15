@@ -1,4 +1,4 @@
-### q2o 3.12
+### q2o 3.13
 * MySQL support.
 * Bugfix: refresh() did not update values having been set to NULL in the database.
 * Many new type conversions.
