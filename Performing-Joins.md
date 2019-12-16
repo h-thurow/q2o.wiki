@@ -29,7 +29,7 @@ Assume these four entities:
          this.middle = middle;
       }
 
-      @Column(updatable = false, insertable = false)
+      @Column(updatable = false, insertable = false) // JPA conform but ignored with q2o
       public int getMiddleId() {
          return middleId;
       }
@@ -92,7 +92,7 @@ Assume these four entities:
          this.right = right;
       }
 
-      @Column(updatable = false, insertable = false)
+      @Column(updatable = false, insertable = false) // JPA conform but ignored with q2o
       public int getRightId() {
          return rightId;
       }
@@ -137,7 +137,7 @@ Assume these four entities:
          this.type = type;
       }
 
-      @Column(updatable = false, insertable = false)
+      @Column(updatable = false, insertable = false) // JPA conform but ignored with q2o
       public int getFarRightId() {
          return farRightId;
       }
