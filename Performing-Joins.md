@@ -9,6 +9,7 @@ Assume these four entities:
       private int id;
       private String type;
       private Middle1 middle;
+      private int middleId;
 
       @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
       public int getId() {
