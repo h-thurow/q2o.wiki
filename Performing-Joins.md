@@ -10,7 +10,7 @@ Assume these four entities:
       private String type;
       private Middle1 middle;
 
-      @Id @GeneratedValue
+      @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
       public int getId() {
          return id;
       }
@@ -19,7 +19,7 @@ Assume these four entities:
          this.id = id;
       }
 
-      @OneToOne @JoinColumn(name = "id")
+      @OneToOne @JoinColumn(name = "middleId")
       public Middle1 getMiddle() {
          return middle;
       }
@@ -28,7 +28,16 @@ Assume these four entities:
          this.middle = middle;
       }
 
-      @Column(name = "type")
+      @Column(updatable = false, insertable = false)
+      public int getMiddleId() {
+         return middleId;
+      }
+
+      public void setMiddleId(int middleId) {
+         this.middleId = middle;
+      }
+
+      @Column
       public String getType() {
          return type;
       }
@@ -43,6 +52,7 @@ Assume these four entities:
             "id=" + id +
             ", type='" + type + '\'' +
             ", middle=" + middle +
+            ", middleId=" + middleId +
             '}';
       }
    }
@@ -54,7 +64,7 @@ Assume these four entities:
       private int rightId;
       private Right1 right;
 
-      @Id
+      @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
       public int getId() {
          return id;
       }
@@ -63,7 +73,7 @@ Assume these four entities:
          this.id = id;
       }
 
-      @Column(name = "type")
+      @Column
       public String getType() {
          return type;
       }
@@ -81,7 +91,7 @@ Assume these four entities:
          this.right = right;
       }
 
-      @Column(name = "rightId")
+      @Column(updatable = false, insertable = false)
       public int getRightId() {
          return rightId;
       }
@@ -108,7 +118,7 @@ Assume these four entities:
       private int farRightId;
       private FarRight1 farRight1;
 
-      @Id
+      @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
       public int getId() {
          return id;
       }
@@ -117,7 +127,7 @@ Assume these four entities:
          this.id = id;
       }
 
-      @Column(name = "type")
+      @Column
       public String getType() {
          return type;
       }
@@ -126,16 +136,7 @@ Assume these four entities:
          this.type = type;
       }
 
-      @Override
-      public String toString() {
-         return "Right1{" +
-            "id=" + id +
-            ", type='" + type + '\'' +
-            ", farRightId=" + farRightId +
-            ", farRight1=" + farRight1 +
-            '}';
-      }
-
+      @Column(updatable = false, insertable = false)
       public int getFarRightId() {
          return farRightId;
       }
@@ -152,6 +153,16 @@ Assume these four entities:
       public void setFarRight1(FarRight1 right) {
          this.farRight1 = right;
       }
+
+      @Override
+      public String toString() {
+         return "Right1{" +
+            "id=" + id +
+            ", type='" + type + '\'' +
+            ", farRightId=" + farRightId +
+            ", farRight1=" + farRight1 +
+            '}';
+      }
    }
 
    @Entity @Table(name = "FAR_RIGHT_TABLE")
@@ -159,7 +170,7 @@ Assume these four entities:
       private int id;
       private String type;
 
-      @Id
+      @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
       public int getId() {
          return id;
       }
@@ -168,7 +179,7 @@ Assume these four entities:
          this.id = id;
       }
 
-      @Column(name = "type")
+      @Column
       public String getType() {
          return type;
       }
