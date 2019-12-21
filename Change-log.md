@@ -1,3 +1,6 @@
+### q2o 3.14
+* Automatic type conversion between java.util.Date or java.util.Calendar and DATE, TIME and TIMESTAMP fields via JPA's @Temporal annotation.
+
 ### q2o 3.13
 * MySQL support.
 * Bugfix: refresh() did not update values having been set to NULL in the database.
