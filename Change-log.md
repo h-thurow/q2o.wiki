@@ -1,3 +1,6 @@
+### q2o 3.15
+* Transaction management refined.
+
 ### q2o 3.14
 * Automatic type conversion between java.util.Date or java.util.Calendar and DATE, TIME and TIMESTAMP fields via JPA's @Temporal annotation.
 
