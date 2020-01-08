@@ -23,7 +23,7 @@ To use transactions you have to initialize q2o with either `q2o.initializeTxSimp
 ```
 Study the tests and hints in [TransactionsTest.java](https://github.com/h-thurow/q2o/blob/master/src/test/java/com/zaxxer/q2o/TransactionsTest.java) too.
 
-In a Spring environment use Spring's TransactionTemplate and initialize q2o with `q2o.initializeWithSpringTxSupport(ds)`.
+In a Spring environment use Spring's TransactionTemplate and initialize q2o with `q2o.initializeWithSpringTxSupport(DataSource)`.
 
-To use server managed transactions initialize q2o with `q2o.initializeTxNone(ds)`. So every connection is in autocommit mode. 
+To use server managed transactions initialize q2o with `q2o.initializeTxNone(DataSource)`. So every connection is in autocommit mode. 
 
