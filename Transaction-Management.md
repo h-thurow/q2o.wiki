@@ -21,7 +21,7 @@ To use transactions you have to initialize q2o with either `q2o.initializeTxSimp
         }
      });
 ```
-After initializing q2o with `q2o.initializeTxSimple(DataSource)` you must use the DataSource that is returned from the method to retrieve connections.
+After initializing q2o with `q2o.initializeTxSimple(DataSource)` you must use the DataSource that is returned from the method to retrieve connections that participate in a surrounding transaction.
 
 In a Spring environment use Spring's TransactionTemplate and initialize q2o with `q2o.initializeWithSpringTxSupport(DataSource)`.
 
