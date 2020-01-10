@@ -1,5 +1,10 @@
-### q2o 3.15
-* Transaction management refined. See [Transaction Management](https://github.com/h-thurow/q2o/wiki/Transaction-Management).
+### q2o 3.16
+Transaction management refined.
+
+* Suspend and resume transactions. 
+* Use server managed transactions with `q2o.initializeTxNone(DataSource)`.
+
+See [Transaction Management](https://github.com/h-thurow/q2o/wiki/Transaction-Management).
 
 ### q2o 3.14
 * Automatic type conversion between java.util.Date or java.util.Calendar and DATE, TIME and TIMESTAMP fields via JPA's @Temporal annotation.
