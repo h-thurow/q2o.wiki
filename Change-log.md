@@ -2,7 +2,7 @@
 Transaction management refined.
 
 * Suspend and resume transactions. 
-* Now `q2o.initializeTxNone(DataSource)`is JDBC compliant and uses server managed transactions.
+* Now `q2o.initializeTxNone(DataSource)`complies with JDBC and uses server managed transactions.
 
 See [Transaction Management](https://github.com/h-thurow/q2o/wiki/Transaction-Management).
 
