@@ -2,7 +2,7 @@
 Transaction management refined.
 
 * Suspend and resume transactions. 
-* Use server managed transactions with `q2o.initializeTxNone(DataSource)`.
+* Now `q2o.initializeTxNone(DataSource)`uses server managed transactions.
 
 See [Transaction Management](https://github.com/h-thurow/q2o/wiki/Transaction-Management).
 
