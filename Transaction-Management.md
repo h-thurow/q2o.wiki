@@ -14,7 +14,7 @@ To use transactions you have to initialize q2o with either `q2o.initializeTxSimp
       // 2)
      SqlClosure.sqlExecute(new SqlFunction<Void>() {
         @Override
-        public Void execute(final Connection transactionalConnection) throws SQLException
+        public Void execute(final Connection q2oManagedConnection) throws SQLException
         {
            // Execute your operations here
            return null;
