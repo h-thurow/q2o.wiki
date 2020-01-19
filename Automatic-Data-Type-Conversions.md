@@ -18,6 +18,7 @@ However, if the Java object type returned by the driver *does not match* the typ
 | ``java.math.BigDecimal``         | ``long`` or ``java.lang.Long`` (via cast) |
 | ``java.util.UUID``               | ``String``                                |
 | ``java.sql.Clob``                | ``String``                                |
+| ``...``                          | Many more in 3.16                                |
 
 If the ``@Convert`` annotation is present on the field in question, the appropriate user-specified ``javax.persistence.AttributeConverter`` will be called. 
 
