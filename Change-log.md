@@ -6,6 +6,7 @@
     * Q2Sql.numbersOrStringsFromSql(Connection connection, Class<T> requiredType, String sql, Object... args)
     * Q2Sql.numberOrStringFromSql(Class<T> requiredType, String sql, Object... args)
 ```
+* Bugfixes
 
 ### q2o 3.16
 Transaction management refined.
