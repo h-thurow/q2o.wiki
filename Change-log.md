@@ -1,3 +1,12 @@
+### q2o 3.17
+* Many more type conversions
+* New convenience methods:
+```
+    * Q2Sql.numbersOrStringsFromSql(Class<T> requiredType, String sql, Object... args)
+    * Q2Sql.numbersOrStringsFromSql(Connection connection, Class<T> requiredType, String sql, Object... args)
+    * Q2Sql.numberOrStringFromSql(Class<T> requiredType, String sql, Object... args)
+```
+
 ### q2o 3.16
 Transaction management refined.
 
