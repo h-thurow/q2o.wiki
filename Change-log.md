@@ -1,5 +1,5 @@
 ### q2o 3.17
-* Many more type conversions
+* Many more automatic type conversions
 * New convenience methods:
 ```
     * Q2Sql.numbersOrStringsFromSql(Class<T> requiredType, String sql, Object... args)
