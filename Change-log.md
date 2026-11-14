@@ -7,7 +7,7 @@ Access type handling now follows JPA more closely. **This may break entities tha
     * No mapping annotations at all: field access.
 * With `@Access(AccessType.PROPERTY)`, fields without getter and setter are no longer persisted, unless annotated with `@Access(AccessType.FIELD)`.
 * Lifecycle callbacks like `@PrePersist` do not influence the access type anymore.
-* No more stack traces "java.beans.IntrospectionException: Method not found" on the console for fields without getter or setter.
+* With property access, fields without getter and setter are silently ignored. No more stack traces "java.beans.IntrospectionException: Method not found" on the console.
 
 ### q2o 3.19
 * Switched from `javax.persistence` and `javax.transaction` to Jakarta EE: `jakarta.persistence-api` 3.1.0 and `jakarta.transaction-api` 2.0.1. **Entities must import the annotations from `jakarta.persistence` instead of `javax.persistence`.**
