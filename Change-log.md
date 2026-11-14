@@ -1,3 +1,28 @@
+### q2o 3.20
+Access type handling now follows JPA more closely. **This may break entities that mix the placement of mapping annotations.**
+
+* The default access type is determined once for the whole entity hierarchy, i.e. the entity and its mapped superclasses without an explicit `@Access` annotation, no longer per class:
+    * Mapping annotations only on fields: field access. Only on getters: property access. So the placement of `@Id` decides, also for subclasses without any annotations.
+    * Mapping annotations on both fields and getters: an exception is thrown. Use `@Access` to mix access types.
+    * No mapping annotations at all: field access.
+* With `@Access(AccessType.PROPERTY)`, fields without getter and setter are no longer persisted, unless annotated with `@Access(AccessType.FIELD)`.
+* Lifecycle callbacks like `@PrePersist` do not influence the access type anymore.
+* No more stack traces "java.beans.IntrospectionException: Method not found" on the console for fields without getter or setter.
+
+### q2o 3.19
+* Switched from `javax.persistence` and `javax.transaction` to Jakarta EE: `jakarta.persistence-api` 3.1.0 and `jakarta.transaction-api` 2.0.1. **Entities must import the annotations from `jakarta.persistence` instead of `javax.persistence`.**
+* Tests use a MySQL Testcontainer instead of a local MySQL installation.
+* Deployment via Maven Central Portal instead of OSSRH.
+
+### q2o 3.18
+* Improved data type conversion.
+* Generated ids are set on inserted objects where possible, also with batched inserts:
+```
+    * Q2ObjList.insertBatched(Iterable<T> iterable, boolean setGeneratedKeys)
+    * Q2ObjList.insertBatched(Connection connection, Iterable<T> iterable, boolean setGeneratedKeys)
+```
+* Tests optionally run against SAP ASE (Sybase ASE).
+
 ### q2o 3.17
 * Many more automatic type conversions
 * New convenience methods:
